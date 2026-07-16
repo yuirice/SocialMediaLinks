@@ -1,0 +1,33 @@
+﻿@{
+    List<Medias> medias = ViewBag.Medias;
+    ViewData["Title"] = "Social Media Links";
+}
+
+
+    <h1>Social Media Links </h1>
+    <div class="media-container">
+        @foreach (var media in medias)
+        {
+            @if(media.Title == "Instagram")
+            {
+              <environment exclude="Development"> 
+                <div class="media-card">
+                    <a href="@media.Url" target="_blank">
+                        @media.Title
+                    </a>
+                </div>
+               </environment>
+        }
+        else
+        {
+            <div class="media-card">
+                <a href="@media.Url" target="_blank">
+                    @media.Title
+                </a>
+            </div>
+        }
+    }
+    </div>
+
+
+
